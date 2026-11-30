@@ -44,6 +44,7 @@ jobs:
           mkdir site
           cp pwa/* site/
           cp Dashboard_Atletico_San_Lorenzo_2026-27.html site/index.html
+          node -e 'const fs = require("node:fs"); const data = fs.readFileSync("site/index.html", "utf8").match(/^window\.ATLETICO_DATA = (.*);$/m); if (!data) throw new Error("Dati dashboard assenti"); fs.writeFileSync("site/dashboard-dati.js", "window.ATLETICO_DATA = " + JSON.stringify(JSON.parse(data[1])) + ";\n");'
           updated_at=$(git log -1 --format=%cI -- risultati.json)
           node -e 'const fs = require("node:fs"); const scores = JSON.parse(fs.readFileSync("risultati.json", "utf8")); fs.writeFileSync("site/risultati.json", JSON.stringify({ ...scores, _updatedAt: process.argv[1] }));' "$updated_at"
           sed -i "s|\(id=\"resultsUpdatedAt\" datetime=\"\)[^\"]*|\1$updated_at|" site/index.html
