@@ -28,6 +28,10 @@ const fixtures = data.partite
 const file = 'risultati.json';
 const results = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
 const aliases = new Map([
+  ['acquacetosa c c', 'acquacetosa'],
+  ['acquacetosa centro calcio', 'acquacetosa'],
+  ['com monteflavio', 'comunale monteflavio'],
+  ['pol comunale monteflavio', 'comunale monteflavio'],
   ['agrimoderna jungle team palest', 'agrimoderna jungle team palestrina'],
   ['liberi nantes a s d', 'liberi nantes'],
   ['olimpus tiburtina roma', 'olimpus tiburtina'],
@@ -37,6 +41,7 @@ const aliases = new Map([
   ['gs esquilino roma', 'esquilino basketball'],
   ['oxygene a s d', 'oxygene asd'],
   ['a p d ordine ingegnari di roma', 'ordine ingegneri di roma'],
+  ['a p d ordine ingegneri di roma', 'ordine ingegneri di roma'],
   ['asd progetto futsal calcio a 5', 'progetto futsal calcio a 5'],
   ['united s lorenzo castelf', 'united s lorenzo castelforte'],
 ]);
@@ -131,38 +136,71 @@ function importLnd(page, competition) {
 }
 const today = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Rome'}).format(new Date());
 
-async function updateFromStadiro() {
-  const pending = fixtures.filter(game => game.squadra === 'calcio-seconda' &&
+async function updateFromStadiro(competition, url) {
+  const pending = fixtures.filter(game => game.squadra === competition &&
     game.data <= today && game.puntiCasa == null && !Object.hasOwn(results, game.id) &&
     !matched.has(game.id));
   if (!pending.length) return;
 
-  const url = 'https://stadiro.com/leagues/italy/seconda-categoria-lazio/results/';
   const response = await fetch(url, {signal: AbortSignal.timeout(15000)});
   if (!response.ok) throw new Error('HTTP ' + response.status);
   const html = await response.text();
   const englishMonths = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
-  const normalizeName = name => team(name)
-    .replace(/^(?:pol )?(?:com|comunale) monteflavio$/, 'comunale monteflavio');
   for (const [, item] of html.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)) {
     const row = item.replace(/<[^>]*>/g, ' ').replace(/&nbsp;|&#160;/gi, ' ')
       .replace(/&ndash;|&#8211;/gi, '–').replace(/&middot;|&#183;/gi, '·')
       .replace(/\s+/g, ' ').trim();
-    const score = row.match(/^(.+?)\s+(\d{1,2})\s*[–-]\s*(\d{1,2})\s+(.+?)\s*·\s*(\d{1,2}) ([A-Z][a-z]{2}) (\d{4})$/);
+    const score = row.match(/^(.+?)\s+(\d{1,3})\s*[–-]\s*(\d{1,3})\s+(.+?)\s*·\s*(\d{1,2}) ([A-Z][a-z]{2}) (\d{4})$/);
     if (!score) continue;
     const [, home, homeGoals, awayGoals, away, day, month, year] = score;
     const monthNumber = englishMonths.indexOf(month) + 1;
     if (!monthNumber) continue;
     const date = year + '-' + String(monthNumber).padStart(2, '0') + '-' + day.padStart(2, '0');
     const games = pending.filter(game => game.data === date &&
-      normalizeName(game.casa) === normalizeName(home) &&
-      normalizeName(game.ospite) === normalizeName(away));
+      team(game.casa) === team(home) && team(game.ospite) === team(away));
     if (games.length !== 1) continue;
     const [{id}] = games;
     const points = [Number(homeGoals), Number(awayGoals)];
     if (matched.has(id) && String(matched.get(id)) !== String(points)) ambiguous.add(id);
     matched.set(id, points);
   }
+}
+
+const lndSeconda = 'https://gare.lnd.it/competizione/lazio?campionato=2C&cr=08&girone=E&stagione=2026';
+const stadiroSeconda = 'https://stadiro.com/leagues/italy/seconda-categoria-lazio/';
+let secondaStanding;
+
+function secondaGamesPlayed(standing) {
+  return standing?.squadre.find(row => team(row.squadra) === 'atletico san lorenzo')?.giocate ?? -1;
+}
+
+function saveSecondaStanding(squadre, fonte, fonteUrl) {
+  const atletico = squadre.find(row => team(row.squadra) === 'atletico san lorenzo');
+  if (!atletico || squadre.length !== 15 || squadre.some(row =>
+    !row.squadra || !['posizione','punti','giocate','vinte','nulle','perse','golFatti','golSubiti','differenzaReti']
+      .every(key => Number.isInteger(row[key])))) return;
+  const previous = results._secondaStanding;
+  const newest = Math.max(secondaGamesPlayed(previous), secondaGamesPlayed(secondaStanding));
+  if (atletico.giocate < newest || (atletico.giocate === newest && secondaStanding)) return;
+  const dataAcquisizione = previous?.fonte === fonte && JSON.stringify(previous.squadre) === JSON.stringify(squadre)
+    ? previous.dataAcquisizione : today;
+  secondaStanding = {fase:'REGULAR SEASON', fonte, fonteUrl, dataAcquisizione, squadre};
+}
+
+async function updateStandingFromStadiro() {
+  const response = await fetch(stadiroSeconda, {signal: AbortSignal.timeout(15000)});
+  if (!response.ok) throw new Error('HTTP ' + response.status);
+  const html = await response.text();
+  const table = html.match(/<h3\b[^>]*>\s*Girone E\s*<\/h3>[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/i)?.[1];
+  if (!table) return;
+  const rows = [...table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map(([, row]) => {
+    const cells = [...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(match => match[1]);
+    const squadra = [...(cells[1] ?? '').matchAll(/<span\b[^>]*>([^<]+)<\/span>/gi)].at(-1)?.[1];
+    const [giocate, vinte, nulle, perse, golFatti, golSubiti, differenzaReti, punti] =
+      cells.slice(2, 10).map(value => value.trim() ? Number(value) : NaN);
+    return {posizione:Number(cells[0]), squadra, giocate, vinte, nulle, perse, golFatti, golSubiti, differenzaReti, punti};
+  });
+  saveSecondaStanding(rows, 'Stadiro · Girone E', stadiroSeconda);
 }
 
 function importCsi(html) {
@@ -228,12 +266,19 @@ if (process.argv.length > 2) {
   }
   for (const competition of football) {
     try {
-      const url = new URL(competition.link ?? 'https://gare.lnd.it/');
+      const url = new URL(competition.link ?? 'https://gare.lnd.it/competizione/lazio');
       if (!competition.link) {
         url.search = new URLSearchParams({campionato:competition.code, cr:'08', girone:competition.group, stagione:'2026'});
       }
       const index = await loadLnd(url);
       importLnd(index, competition);
+      if (competition.id === 'calcio-seconda' && Array.isArray(index.standings)) {
+        saveSecondaStanding(index.standings.map(row => ({
+          posizione:row.position, squadra:row.team, giocate:row.played, vinte:row.wins,
+          nulle:row.draws, perse:row.losses, golFatti:row.goalsFor, golSubiti:row.goalsAgainst,
+          differenzaReti:row.goalsFor - row.goalsAgainst, punti:row.points
+        })), 'LND · Girone E', lndSeconda);
+      }
       for (const day of index.matchdays.filter(day => (day.startDate === '0001-01-01' ? day.endDate : day.startDate) <= today)) {
         if (index.currentMatchday?.number === day.number && index.currentMatchday?.leg === day.leg) continue;
         if (competition.link && !fixtures.some(game => game.squadra === competition.id &&
@@ -250,14 +295,31 @@ if (process.argv.length > 2) {
       console.warn(competition.id + ': ' + error.message + '. Conservati i punteggi precedenti.');
     }
   }
-  try {
-    await updateFromStadiro();
-  } catch (error) {
-    console.warn('Stadiro: ' + error.message);
+  for (const [competition, url] of [
+    ['calcio-seconda', stadiroSeconda + 'results/'],
+    ['basket-b-f', 'https://stadiro.com/leagues/basketball/italy/serie-b-femminile-lazio/results/'],
+    ['basket-c-f', 'https://stadiro.com/leagues/basketball/italy/serie-c-femminile-lazio/results/'],
+    ['basket-dr2-m', 'https://stadiro.com/leagues/basketball/italy/divisione-regionale-2-lazio/results/']
+  ]) {
+    try {
+      await updateFromStadiro(competition, url);
+    } catch (error) {
+      console.warn('Stadiro ' + competition + ': ' + error.message);
+    }
+  }
+  const finishedSeconda = fixtures.filter(game => game.squadra === 'calcio-seconda' &&
+    (matched.has(game.id) || Object.hasOwn(results, game.id) || game.puntiCasa != null)).length;
+  if (!secondaStanding || secondaGamesPlayed(secondaStanding) < finishedSeconda) {
+    try {
+      await updateStandingFromStadiro();
+    } catch (error) {
+      console.warn('Classifica Stadiro: ' + error.message);
+    }
   }
 }
 for (const id of ambiguous) matched.delete(id);
-if (!matched.size) throw new Error('Nessun risultato abbinato: file precedente conservato');
+if (!matched.size && !secondaStanding) throw new Error('Nessun risultato abbinato: file precedente conservato');
+if (secondaStanding) results._secondaStanding = secondaStanding;
 for (const [id, points] of matched) {
   const game = fixtures.find(item => item.id === id);
   const officialBaseScore = /^(?:LND|FIP|CSI)\b/i.test(String(game.fonte ?? '').trim());

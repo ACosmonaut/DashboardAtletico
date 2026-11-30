@@ -198,5 +198,201 @@
   "a3fc9fb23f7e": [
     3,
     3
+  ],
+  "_secondaStanding": {
+    "fase": "REGULAR SEASON",
+    "fonte": "Stadiro · Girone E",
+    "fonteUrl": "https://stadiro.com/leagues/italy/seconda-categoria-lazio/",
+    "dataAcquisizione": "2026-11-30",
+    "squadre": [
+      {
+        "posizione": 1,
+        "squadra": "Atletico Nomentano",
+        "giocate": 9,
+        "vinte": 7,
+        "nulle": 0,
+        "perse": 2,
+        "golFatti": 32,
+        "golSubiti": 11,
+        "differenzaReti": 21,
+        "punti": 21
+      },
+      {
+        "posizione": 2,
+        "squadra": "Atletico San Lorenzo",
+        "giocate": 9,
+        "vinte": 6,
+        "nulle": 2,
+        "perse": 1,
+        "golFatti": 24,
+        "golSubiti": 6,
+        "differenzaReti": 18,
+        "punti": 20
+      },
+      {
+        "posizione": 3,
+        "squadra": "Futbol Talenti",
+        "giocate": 8,
+        "vinte": 6,
+        "nulle": 1,
+        "perse": 1,
+        "golFatti": 17,
+        "golSubiti": 5,
+        "differenzaReti": 12,
+        "punti": 19
+      },
+      {
+        "posizione": 4,
+        "squadra": "Sporting Real Aurelio",
+        "giocate": 9,
+        "vinte": 6,
+        "nulle": 1,
+        "perse": 2,
+        "golFatti": 32,
+        "golSubiti": 17,
+        "differenzaReti": 15,
+        "punti": 19
+      },
+      {
+        "posizione": 5,
+        "squadra": "Bertoni Calcio",
+        "giocate": 8,
+        "vinte": 6,
+        "nulle": 0,
+        "perse": 2,
+        "golFatti": 26,
+        "golSubiti": 11,
+        "differenzaReti": 15,
+        "punti": 18
+      },
+      {
+        "posizione": 6,
+        "squadra": "Vittoria Roma",
+        "giocate": 8,
+        "vinte": 6,
+        "nulle": 0,
+        "perse": 2,
+        "golFatti": 21,
+        "golSubiti": 16,
+        "differenzaReti": 5,
+        "punti": 18
+      },
+      {
+        "posizione": 7,
+        "squadra": "Fogaccia",
+        "giocate": 8,
+        "vinte": 5,
+        "nulle": 1,
+        "perse": 2,
+        "golFatti": 22,
+        "golSubiti": 14,
+        "differenzaReti": 8,
+        "punti": 16
+      },
+      {
+        "posizione": 8,
+        "squadra": "Acquacetosa",
+        "giocate": 8,
+        "vinte": 4,
+        "nulle": 0,
+        "perse": 4,
+        "golFatti": 17,
+        "golSubiti": 20,
+        "differenzaReti": -3,
+        "punti": 12
+      },
+      {
+        "posizione": 9,
+        "squadra": "Truppian",
+        "giocate": 9,
+        "vinte": 3,
+        "nulle": 2,
+        "perse": 4,
+        "golFatti": 14,
+        "golSubiti": 16,
+        "differenzaReti": -2,
+        "punti": 11
+      },
+      {
+        "posizione": 10,
+        "squadra": "Comunale Monteflavio",
+        "giocate": 8,
+        "vinte": 3,
+        "nulle": 0,
+        "perse": 5,
+        "golFatti": 15,
+        "golSubiti": 21,
+        "differenzaReti": -6,
+        "punti": 9
+      },
+      {
+        "posizione": 11,
+        "squadra": "Civitellese",
+        "giocate": 8,
+        "vinte": 2,
+        "nulle": 1,
+        "perse": 5,
+        "golFatti": 11,
+        "golSubiti": 17,
+        "differenzaReti": -6,
+        "punti": 7
+      },
+      {
+        "posizione": 12,
+        "squadra": "Mentana",
+        "giocate": 8,
+        "vinte": 2,
+        "nulle": 0,
+        "perse": 6,
+        "golFatti": 14,
+        "golSubiti": 21,
+        "differenzaReti": -7,
+        "punti": 6
+      },
+      {
+        "posizione": 13,
+        "squadra": "Santa Lucia",
+        "giocate": 9,
+        "vinte": 2,
+        "nulle": 0,
+        "perse": 7,
+        "golFatti": 12,
+        "golSubiti": 31,
+        "differenzaReti": -19,
+        "punti": 6
+      },
+      {
+        "posizione": 14,
+        "squadra": "FMA Soccer",
+        "giocate": 8,
+        "vinte": 1,
+        "nulle": 0,
+        "perse": 7,
+        "golFatti": 8,
+        "golSubiti": 26,
+        "differenzaReti": -18,
+        "punti": 3
+      },
+      {
+        "posizione": 15,
+        "squadra": "Liberi Nantes",
+        "giocate": 9,
+        "vinte": 0,
+        "nulle": 0,
+        "perse": 9,
+        "golFatti": 4,
+        "golSubiti": 37,
+        "differenzaReti": -33,
+        "punti": 0
+      }
+    ]
+  },
+  "23cc6c57bdd8": [
+    2,
+    0
+  ],
+  "45c690fd8928": [
+    3,
+    2
   ]
 }
