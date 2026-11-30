@@ -2,18 +2,16 @@ package it.atleticosanlorenzo.anteprima;
 
 import android.app.Activity;
 import android.os.Bundle;
-import android.view.Gravity;
-import android.view.View;
-import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import android.widget.Button;
-import android.widget.FrameLayout;
+
+import java.io.IOException;
 
 public final class PreviewActivity extends Activity {
-    private static final String DASHBOARD = "https://acosmonaut.github.io/DashboardAtletico/";
+    private static final String APP_PAGE =
+            "https://acosmonaut.github.io/DashboardAtletico/appletico-app.html";
 
     @Override public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -21,38 +19,20 @@ public final class PreviewActivity extends Activity {
         page.getSettings().setJavaScriptEnabled(true);
         page.getSettings().setDomStorageEnabled(true);
         page.getSettings().setAllowFileAccess(false);
-        FrameLayout content = new FrameLayout(this);
-        content.addView(page, new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
-        Button retry = new Button(this);
-        retry.setText("Dashboard non disponibile. Riprova");
-        retry.setVisibility(View.GONE);
-        retry.setOnClickListener(button -> {
-            retry.setVisibility(View.GONE);
-            page.setVisibility(View.VISIBLE);
-            page.loadUrl(DASHBOARD);
-        });
-        content.addView(retry, new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
-        setContentView(content);
+        setContentView(page);
         page.setWebViewClient(new WebViewClient() {
-            private void showRetry(WebView view, WebResourceRequest request) {
-                if (request.isForMainFrame() && request.getUrl().toString().startsWith(DASHBOARD)) {
-                    view.setVisibility(View.INVISIBLE);
-                    retry.setVisibility(View.VISIBLE);
+            @Override public WebResourceResponse shouldInterceptRequest(
+                    WebView view, WebResourceRequest request) {
+                if (request.isForMainFrame() && APP_PAGE.equals(request.getUrl().toString())) {
+                    try {
+                        return new WebResourceResponse("text/html", "UTF-8", getAssets().open("index.html"));
+                    } catch (IOException error) {
+                        throw new IllegalStateException("Appletico layout is missing from the APK", error);
+                    }
                 }
-            }
-
-            @Override public void onReceivedError(
-                    WebView view, WebResourceRequest request, WebResourceError error) {
-                showRetry(view, request);
-            }
-
-            @Override public void onReceivedHttpError(
-                    WebView view, WebResourceRequest request, WebResourceResponse error) {
-                showRetry(view, request);
+                return super.shouldInterceptRequest(view, request);
             }
         });
-        page.loadUrl(DASHBOARD);
+        page.loadUrl(APP_PAGE);
     }
 }

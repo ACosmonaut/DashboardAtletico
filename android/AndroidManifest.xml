@@ -1,7 +1,7 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="it.atleticosanlorenzo.anteprima.v11" android:versionCode="12" android:versionName="1.2">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="it.atleticosanlorenzo.anteprima.v11" android:versionCode="13" android:versionName="1.3">
   <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="32" />
   <uses-permission android:name="android.permission.INTERNET" />
-  <application android:label="Atletico 1.2" android:usesCleartextTraffic="false">
+  <application android:label="Appletico" android:usesCleartextTraffic="false">
     <activity android:name="it.atleticosanlorenzo.anteprima.PreviewActivity" android:exported="true">
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
