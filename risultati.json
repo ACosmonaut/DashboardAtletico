@@ -203,7 +203,7 @@
     "fase": "REGULAR SEASON",
     "fonte": "LND · Girone E",
     "fonteUrl": "https://gare.lnd.it/competizione/lazio?campionato=2C&cr=08&girone=E&stagione=2026",
-    "dataAcquisizione": "2026-12-03",
+    "dataAcquisizione": "2026-12-04",
     "squadre": [
       {
         "posizione": 1,
@@ -231,18 +231,6 @@
       },
       {
         "posizione": 3,
-        "squadra": "sporting real aurelio",
-        "giocate": 9,
-        "vinte": 6,
-        "nulle": 1,
-        "perse": 2,
-        "golFatti": 32,
-        "golSubiti": 17,
-        "differenzaReti": 15,
-        "punti": 19
-      },
-      {
-        "posizione": 4,
         "squadra": "futbol talenti",
         "giocate": 8,
         "vinte": 6,
@@ -251,6 +239,18 @@
         "golFatti": 17,
         "golSubiti": 5,
         "differenzaReti": 12,
+        "punti": 19
+      },
+      {
+        "posizione": 4,
+        "squadra": "sporting real aurelio",
+        "giocate": 9,
+        "vinte": 6,
+        "nulle": 1,
+        "perse": 2,
+        "golFatti": 32,
+        "golSubiti": 17,
+        "differenzaReti": 15,
         "punti": 19
       },
       {
@@ -339,18 +339,6 @@
       },
       {
         "posizione": 12,
-        "squadra": "santa lucia calcio",
-        "giocate": 9,
-        "vinte": 2,
-        "nulle": 0,
-        "perse": 7,
-        "golFatti": 12,
-        "golSubiti": 31,
-        "differenzaReti": -19,
-        "punti": 6
-      },
-      {
-        "posizione": 13,
         "squadra": "mentana",
         "giocate": 8,
         "vinte": 2,
@@ -359,6 +347,18 @@
         "golFatti": 14,
         "golSubiti": 21,
         "differenzaReti": -7,
+        "punti": 6
+      },
+      {
+        "posizione": 13,
+        "squadra": "santa lucia calcio",
+        "giocate": 9,
+        "vinte": 2,
+        "nulle": 0,
+        "perse": 7,
+        "golFatti": 12,
+        "golSubiti": 31,
+        "differenzaReti": -19,
         "punti": 6
       },
       {
