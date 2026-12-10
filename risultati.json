@@ -201,13 +201,13 @@
   ],
   "_secondaStanding": {
     "fase": "REGULAR SEASON",
-    "fonte": "LND · Girone E",
-    "fonteUrl": "https://gare.lnd.it/competizione/lazio?campionato=2C&cr=08&girone=E&stagione=2026",
-    "dataAcquisizione": "2026-12-09",
+    "fonte": "Stadiro · Girone E",
+    "fonteUrl": "https://stadiro.com/leagues/italy/seconda-categoria-lazio/",
+    "dataAcquisizione": "2026-12-10",
     "squadre": [
       {
         "posizione": 1,
-        "squadra": "atletico san lorenzo",
+        "squadra": "Atletico San Lorenzo",
         "giocate": 10,
         "vinte": 7,
         "nulle": 2,
@@ -219,7 +219,7 @@
       },
       {
         "posizione": 2,
-        "squadra": "futbol talenti",
+        "squadra": "Futbol Talenti",
         "giocate": 9,
         "vinte": 7,
         "nulle": 1,
@@ -231,19 +231,19 @@
       },
       {
         "posizione": 3,
-        "squadra": "atletico nomentano",
+        "squadra": "Atletico Nomentano",
         "giocate": 10,
         "vinte": 7,
         "nulle": 0,
         "perse": 3,
-        "golFatti": 34,
+        "golFatti": 33,
         "golSubiti": 14,
-        "differenzaReti": 20,
+        "differenzaReti": 19,
         "punti": 21
       },
       {
         "posizione": 4,
-        "squadra": "sporting real aurelio",
+        "squadra": "Sporting Real Aurelio",
         "giocate": 10,
         "vinte": 6,
         "nulle": 2,
@@ -255,19 +255,19 @@
       },
       {
         "posizione": 5,
-        "squadra": "fogaccia",
+        "squadra": "Fogaccia",
         "giocate": 9,
         "vinte": 6,
         "nulle": 1,
         "perse": 2,
         "golFatti": 25,
-        "golSubiti": 16,
-        "differenzaReti": 9,
+        "golSubiti": 15,
+        "differenzaReti": 10,
         "punti": 19
       },
       {
         "posizione": 6,
-        "squadra": "bertoni calcio",
+        "squadra": "Bertoni Calcio",
         "giocate": 9,
         "vinte": 6,
         "nulle": 1,
@@ -279,7 +279,7 @@
       },
       {
         "posizione": 7,
-        "squadra": "ss vittoria roma 1908",
+        "squadra": "Vittoria Roma",
         "giocate": 9,
         "vinte": 6,
         "nulle": 1,
@@ -291,7 +291,7 @@
       },
       {
         "posizione": 8,
-        "squadra": "acquacetosa centro calcio",
+        "squadra": "Acquacetosa",
         "giocate": 9,
         "vinte": 5,
         "nulle": 0,
@@ -303,7 +303,7 @@
       },
       {
         "posizione": 9,
-        "squadra": "asd fc truppian",
+        "squadra": "Truppian",
         "giocate": 10,
         "vinte": 3,
         "nulle": 2,
@@ -315,7 +315,7 @@
       },
       {
         "posizione": 10,
-        "squadra": "pol. comunale monteflavio",
+        "squadra": "Comunale Monteflavio",
         "giocate": 9,
         "vinte": 3,
         "nulle": 1,
@@ -327,7 +327,7 @@
       },
       {
         "posizione": 11,
-        "squadra": "mentana",
+        "squadra": "Mentana",
         "giocate": 9,
         "vinte": 3,
         "nulle": 0,
@@ -339,7 +339,7 @@
       },
       {
         "posizione": 12,
-        "squadra": "comunale civitellese 2015",
+        "squadra": "Civitellese",
         "giocate": 9,
         "vinte": 2,
         "nulle": 1,
@@ -351,7 +351,7 @@
       },
       {
         "posizione": 13,
-        "squadra": "santa lucia calcio",
+        "squadra": "Santa Lucia",
         "giocate": 10,
         "vinte": 2,
         "nulle": 0,
@@ -363,7 +363,7 @@
       },
       {
         "posizione": 14,
-        "squadra": "fma soccer",
+        "squadra": "FMA Soccer",
         "giocate": 9,
         "vinte": 1,
         "nulle": 0,
@@ -375,7 +375,7 @@
       },
       {
         "posizione": 15,
-        "squadra": "liberi nantes a.s.d.",
+        "squadra": "Liberi Nantes",
         "giocate": 9,
         "vinte": 0,
         "nulle": 0,
@@ -406,5 +406,9 @@
   "83613aa4b662": [
     62,
     32
+  ],
+  "7e917e2282e7": [
+    61,
+    42
   ]
 }
