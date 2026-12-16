@@ -203,7 +203,7 @@
     "fase": "REGULAR SEASON",
     "fonte": "LND · Girone E",
     "fonteUrl": "https://gare.lnd.it/competizione/lazio?campionato=2C&cr=08&girone=E&stagione=2026",
-    "dataAcquisizione": "2026-12-15",
+    "dataAcquisizione": "2026-12-16",
     "squadre": [
       {
         "posizione": 1,
@@ -340,14 +340,14 @@
       {
         "posizione": 12,
         "squadra": "comunale civitellese 2015",
-        "giocate": 9,
-        "vinte": 2,
+        "giocate": 10,
+        "vinte": 3,
         "nulle": 1,
         "perse": 6,
-        "golFatti": 12,
-        "golSubiti": 22,
-        "differenzaReti": -10,
-        "punti": 7
+        "golFatti": 14,
+        "golSubiti": 23,
+        "differenzaReti": -9,
+        "punti": 10
       },
       {
         "posizione": 13,
@@ -364,13 +364,13 @@
       {
         "posizione": 14,
         "squadra": "fma soccer",
-        "giocate": 9,
+        "giocate": 10,
         "vinte": 1,
         "nulle": 0,
-        "perse": 8,
-        "golFatti": 10,
-        "golSubiti": 31,
-        "differenzaReti": -21,
+        "perse": 9,
+        "golFatti": 11,
+        "golSubiti": 33,
+        "differenzaReti": -22,
         "punti": 3
       },
       {
